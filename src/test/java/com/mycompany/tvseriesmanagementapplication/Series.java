@@ -60,12 +60,25 @@ class Series {
         return str.matches("\\d+");
     }
 
-    public static boolean isValidAge(String str) {
+    public static boolean SeriesAgeRestriction_AgeValid(String str) {
         if (!isNumeric(str)) return false;
         int age = Integer.parseInt(str);
         return age >= 2 && age <= 18;
     }
-}
+    
+     public static boolean SeriesAgeRestriction_AgeInValid(String str) {
+          if (!isNumeric(str)) return false;
+        int age = Integer.parseInt(str);
+        return age >= 2 && age <= 18;
+     }
+         
+  
+         
+         
+     }
+         
+     
+
 
 
     

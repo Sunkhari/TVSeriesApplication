@@ -145,15 +145,18 @@ public class SeriesTest {
 
     // ----------------- Test Age Validation -----------------
     @Test
-    void testIsValidAge() {
+    void testSeriesAgeRestriction_AgeValid() {
         // Valid
-        assertTrue(Series.isValidAge("19"));
-        assertTrue(Series.isValidAge("30"));
-        assertTrue(Series.isValidAge("17"));
-
-        // Invalid
-        assertFalse(Series.isValidAge("1"));
-        assertFalse(Series.isValidAge("16"));
-        assertFalse(Series.isValidAge("abc"));
+        assertTrue(Series.SeriesAgeRestriction_AgeValid("19"));
+        assertTrue(Series.SeriesAgeRestriction_AgeValid("30"));
+        assertTrue(Series.SeriesAgeRestriction_AgeValid("18"));
     }
+        // Invalid
+        @Test
+        void  testSeriesAgeRestriction_AgeInValid() {             
+        assertFalse(Series.SeriesAgeRestriction_AgeInValid("1"));
+        assertFalse(Series.SeriesAgeRestriction_AgeInValid("16"));
+        assertFalse(Series.SeriesAgeRestriction_AgeInValid("15"));
+        }
 }
+
