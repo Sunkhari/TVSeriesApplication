@@ -13,52 +13,37 @@ import java.util.ArrayList;
  * @author sunka
  */
 public class TVSeriesManagementApplication {
+    private static final Series seriesModel = new Series(); // Use this instance
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         System.out.println("LATEST SERIES - 2025");
         System.out.println("***************************************");
         System.out.print("Enter (1) to launch menu or any other key to exit: ");
-        String choice = scanner.nextLine();
+        String input = scanner.nextLine();
 
-        if (!choice.equals("1")) {
-            System.out.println("Exiting application...");
+        if (!input.equals("1")) {
+            System.out.println("Exiting application. Goodbye!");
             return;
         }
 
-        boolean running = true;
-        while (running) {
-            printMenu();
-            String option = scanner.nextLine();
-
-            switch (option) {
-                case "1":
-                    System.out.println("Capture Series (functionality not yet implemented).");
-                    break;
-                case "2":
-                    System.out.println("Search Series (functionality not yet implemented).");
-                    break;
-                case "3":
-                    System.out.println("Update Series (functionality not yet implemented).");
-                    break;
-                case "4":
-                    System.out.println("Delete Series (functionality not yet implemented).");
-                    break;
-                case "5":
-                    System.out.println("Print Series Report (functionality not yet implemented).");
-                    break;
-                case "6":
-                    running = false;
-                    System.out.println("Exiting application...");
-                    break;
-                default:
-                    System.out.println("Invalid choice. Please try again.");
+        int choice;
+        do {
+            showMenu();
+            choice = Integer.parseInt(scanner.nextLine());
+            switch (choice) {
+                case 1 -> seriesModel.captureSeries(null); // null because the method asks for input
+                case 2 -> seriesModel.searchSeries(null);
+                case 3 -> seriesModel.updateSeries(null, null, null, null);
+                case 4 -> seriesModel.deleteSeries(null);
+                case 5 -> seriesModel.printReport();
+                case 6 -> System.out.println("Exiting application. Goodbye!");
+                default -> System.out.println("Invalid choice, please try again.");
             }
-        }
+        } while (choice != 6);
     }
 
-    // --- Menu ---
-    private static void printMenu() {
+    private static void showMenu() {
         System.out.println("\nPlease select one of the following menu items:");
         System.out.println("(1) Capture a new series.");
         System.out.println("(2) Search for a series.");

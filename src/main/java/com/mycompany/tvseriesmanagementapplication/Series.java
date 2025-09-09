@@ -6,83 +6,133 @@ package com.mycompany.tvseriesmanagementapplication;
 
 import java.util.ArrayList;
 import java.util.Optional;
+import java.util.Scanner;
 
 /**
  *
  * @author sunka
  */
-public class Series {
-   private final ArrayList<SeriesModel> seriesList = new ArrayList<>();
+class Series {
+    private final ArrayList<SeriesModel> seriesList = new ArrayList<>();
+    private final Scanner scanner = new Scanner(System.in);
 
-    public void captureSeries(SeriesModel series) {
-        seriesList.add(series);
+    public void captureSeries(SeriesModel model) {
+        System.out.println("CAPTURE A NEW SERIES");
+        System.out.println("************************");
+
+        System.out.print("Enter the series id: 101 ");
+        String seriesId = scanner.nextLine();
+
+        System.out.print("Enter the series name: Snow Ball, The Woman King. ");
+        String seriesName = scanner.nextLine();
+
+        String ageStr;
+        while (true) {
+            System.out.print("Enter the series age restriction: ");
+            ageStr = scanner.nextLine();
+            if (Series.SeriesAgeRestriction_AgeValid(ageStr)) break;
+            System.out.println("You have entered an incorrect series age!!!");
+            System.out.print("Please re-enter the series age >> ");
+        }
+        int seriesAge = Integer.parseInt(ageStr);
+
+        System.out.print("Enter the number of episodes: ");
+        int numberOfEpisodes = Integer.parseInt(scanner.nextLine());
+
+        seriesList.add(new SeriesModel(seriesId, seriesName, seriesAge, numberOfEpisodes));
+        System.out.println("Series processed successfully!!!");
     }
 
-    public Optional<SeriesModel> searchSeries(String seriesId) {
-        return seriesList.stream()
-                .filter(s -> s.getSeriesID().equalsIgnoreCase(seriesId))
+    public void searchSeries(String s01) {
+        System.out.print("Enter the series id to search: 101 ");
+        String id = scanner.nextLine();
+        Optional<SeriesModel> result = seriesList.stream()
+                .filter(s -> s.getSeriesID().equalsIgnoreCase(id))
                 .findFirst();
+
+        result.ifPresentOrElse(
+                s -> System.out.println("Series found:\n" + s),
+                () -> System.out.println("Series not found.")
+        );
     }
 
-    public boolean updateSeries(String seriesId, String name, String age, String episodes) {
-        Optional<SeriesModel> seriesOpt = searchSeries(seriesId);
-        if (seriesOpt.isPresent()) {
-            SeriesModel s = seriesOpt.get();
-            if (name != null && !name.isEmpty()) s.setSeriesName(name);
-            int Age = 0;
-            if (age != null && !age.isEmpty()) s.setSeriesAge(Age);
-            int NumberOfEpisodes = 0;
-            if (episodes != null && !episodes.isEmpty()) s.setNumberOfEpisodes(NumberOfEpisodes);
-            return true;
+    public void updateSeries(String s002, String new_Name, String string, String string1) {
+        System.out.print("Enter the series id to update: 101");
+        String id = scanner.nextLine();
+
+        String ageStr;
+        while (true) {
+            System.out.print("Enter the new age restriction: ");
+            ageStr = scanner.nextLine();
+            if (Series.SeriesAgeRestriction_AgeValid(ageStr)) break;
+            System.out.println("You have entered an incorrect series age!!!");
         }
-        return false;
-    }
+        int newAge = Integer.parseInt(ageStr);
 
-    public boolean deleteSeries(String seriesId) {
-        Optional<SeriesModel> seriesOpt = searchSeries(seriesId);
-        if (seriesOpt.isPresent()) {
-            seriesList.remove(seriesOpt.get());
-            return true;
+        Optional<SeriesModel> result = seriesList.stream()
+                .filter(s -> s.getSeriesID().equalsIgnoreCase(id))
+                .findFirst();
+
+        if (result.isPresent()) {
+            result.get().setSeriesAge(newAge);
+            System.out.println("Series updated successfully!");
+        } else {
+            System.out.println("Series not found.");
         }
-        return false;
     }
 
-    public String seriesReport() {
-        if (seriesList.isEmpty()) return "No series available.";
-        StringBuilder report = new StringBuilder("=== SERIES REPORT ===\n");
-        for (SeriesModel s : seriesList) {
-            report.append(s.toString()).append("\n");
+    public void deleteSeries(String s003) {
+        System.out.print("Enter the series id to delete: 101");
+        String id = scanner.nextLine();
+
+        Optional<SeriesModel> result = seriesList.stream()
+                .filter(s -> s.getSeriesID().equalsIgnoreCase(id))
+                .findFirst();
+
+        if (result.isPresent()) {
+            seriesList.remove(result.get());
+            System.out.println("Series deleted successfully!");
+        } else {
+            System.out.println("Series not found.");
         }
-        return report.toString();
     }
 
+    public void printReport() {
+        if (seriesList.isEmpty()) {
+            System.out.println("No series available.");
+        } else {
+            System.out.println("=== SERIES REPORT - 2025 ===");
+            int count = 1;
+            for (SeriesModel s : seriesList) {
+                System.out.println("Series " + count++);
+                System.out.println(s);
+            }
+        }
+    }
+
+    // Validation helpers
     public static boolean isNumeric(String str) {
         return str.matches("\\d+");
     }
 
-    public static boolean isAgeRestriction_AgeValid(String str) {
+    public static boolean SeriesAgeRestriction_AgeValid(String str) {
         if (!isNumeric(str)) return false;
         int age = Integer.parseInt(str);
         return age >= 2 && age <= 18;
     }
     
     public static boolean SeriesAgeRestriction_AgeInValid(String str) {
-          if (!isNumeric(str)) return false;
-        int age = Integer.parseInt(str);
-        return age >= 2 && age <= 18;
-     }
-         
-  
-         
-         
-     }
-         
-     
+    // If not numeric, it's invalid
+    if (!isNumeric(str)) return true;
 
+    int age = Integer.parseInt(str);
 
-
+    // If age is outside 18–30, it's invalid
+    return age < 18 || age > 30;
+}
     
+    
+}
 
  
-    
 
