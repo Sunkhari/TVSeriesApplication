@@ -12,7 +12,7 @@ import java.util.Scanner;
  *
  * @author sunka
  */
-class Series {
+public class Series {
     final ArrayList<SeriesModel> seriesList = new ArrayList<>();
     private final Scanner scanner = new Scanner(System.in);
 
@@ -44,7 +44,7 @@ class Series {
     }
 
     public void searchSeries(String s01) {
-        System.out.print("Enter the series id to search: ");
+        System.out.print("Enter the series id to search: 101 ");
         String id = scanner.nextLine();
         Optional<SeriesModel> result = seriesList.stream()
                 .filter(s -> s.getSeriesID().equalsIgnoreCase(id))
@@ -57,7 +57,7 @@ class Series {
     }
 
     public void updateSeries(String s002, String new_Name, String string, String string1) {
-        System.out.print("Enter the series id to update: ");
+        System.out.print("Enter the series id to update: 101");
         String id = scanner.nextLine();
 
         String ageStr;
@@ -82,7 +82,7 @@ class Series {
     }
 
     public void deleteSeries(String s003) {
-        System.out.print("Enter the series id to delete: ");
+        System.out.print("Enter the series id to delete: 101");
         String id = scanner.nextLine();
 
         Optional<SeriesModel> result = seriesList.stream()
@@ -120,8 +120,22 @@ class Series {
         int age = Integer.parseInt(str);
         return age >= 2 && age <= 18;
     }
+    
+    public static boolean SeriesAgeRestriction_AgeInValid(String str) {
+    // If not numeric, it's invalid
+    if (!isNumeric(str)) return true;
 
-    String seriesReport() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+    int age = Integer.parseInt(str);
+
+    // If age is outside 18–30, it's invalid
+    return age < 18 || age > 30;
 }
+    
+    
+}
+
+ 
+
+
+    
+
